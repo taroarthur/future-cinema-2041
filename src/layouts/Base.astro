@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '../styles/frame.css';
+import { url } from '../lib/site.js';
+
+const {
+  title = 'Future Cinema 2041',
+  description = 'A design fiction: what cinema looks like in 2041, shown through five artefacts brought back from that week in March.',
+  noindex = false,
+} = Astro.props;
+
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // One entrance per section: children rise in, staggered, the first time
+      // the section enters the viewport.
+      const groups = document.querySelectorAll('[data-reveal]');
+      groups.forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', String(i))));
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }),
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      groups.forEach((g) => io.observe(g));
+    </script>
+  </body>
+</html>

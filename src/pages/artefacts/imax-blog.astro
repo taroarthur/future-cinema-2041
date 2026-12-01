@@ -1,0 +1,123 @@
+---
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/jetbrains-mono';
+import Artefact from '../../layouts/Artefact.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+
+
+const ffmpeg = `ffmpeg -i ultraray_rip.mkv \\
+  -vf "scale=2048:1080:force_original_aspect_ratio=increase,\\
+       crop=2048:1080" \\
+  -c:v prores_ks -profile:v 3 -c:a pcm_s24le \\
+  imax_ready.mov`;
+
+const comments = [
+  ['vhs_forever', '2 days ago', 'Got mine running last night. The fibre HDMI made all the difference; the copper one I had flickered at 48fps.'],
+  ['marta.k', '2 days ago', 'Fan noise is no joke. Mine sounds like a hair dryer in the living room. Worth it for The Odyssey though.'],
+  ['ex-projectionist_rob', '1 day ago', 'I threaded 15/70 for six years in Burbank. Seeing one of these in someone’s garage makes me oddly emotional.'],
+];
+---
+<Artefact slug="imax-blog">
+  <div class="og" data-ui>
+    <header class="og__head">
+      <a class="og__brand" href="#" onclick="return false">
+        <span class="og__name">Obsolete Glass</span>
+        <span class="og__tag">Old hardware, new tricks.</span>
+      </a>
+      <nav class="og__nav" aria-label="Blog">
+        {['Guides', 'Archive', 'Newsletter', 'About'].map((l) => <a href="#" onclick="return false">{l}</a>)}
+        <a class="og__sub" href="#" onclick="return false">Subscribe</a>
+      </nav>
+    </header>
+
+    <article class="post">
+      <ul class="tags">{['#20s-nostalgia', '#homecinema', '#imax70mm'].map((t) => <li>{t}</li>)}</ul>
+      <h2 class="post__title">How to repurpose your second hand IMAX projector</h2>
+      <div class="byline">
+        <ImageSlot name="mj-av2" ratio="1 / 1" class="byline__av" alt="Dale Ostrowski" label="" tone="light" />
+        <p>Dale Ostrowski <span>9 March 2041</span> <span>6 min read</span></p>
+      </div>
+      <figure class="hero">
+        <ImageSlot name="mj-06" ratio="1.9 / 1" tone="light" eager
+          alt="A decommissioned Digital IMAX projector on a garage workbench"
+          label="A decommissioned Digital IMAX projector on a garage workbench, cables hanging. 1.90:1" />
+        <figcaption>Mine came from a Regal in Ohio. It still had the lobby dust on it.</figcaption>
+      </figure>
+
+      <p>So… you just got your second hand Digital IMAX projector in the mail, congratulations on the purchase! For those of you who aren’t cinephiles, here’s a quick rundown of recent movie history:</p>
+      <p>While Stereorama is now the standard for movie theatres for Premium Large-Format viewing, there was once a time where IMAX dominated Hollywood. While gaining popularity in the 2010s through use in blockbuster films, IMAX might be best remembered for its surge in popularity in the late 20s with releases like <em>The Odyssey</em>, shot entirely on 15/70 film. Ten years later in the winter of 2036, with the adoption of Stereorama as its successor, IMAX officially announced bankruptcy. Shortly after the announcement, major theatre chains like AMC and Regal rushed to discard their IMAX projectors, causing them to flood the second-hand market on sites like ebay.</p>
+      <p class="tilde" aria-hidden="true">~~~</p>
+
+      <h3>Step 1: Confirm Outputs</h3>
+      <p>As I mentioned in <a href="#" onclick="return false">this previous article</a>, you should have purchased a modified IMAX projector from trusted sites like ebay that adds HDMI and USB ports to the units so that they can play external media. If not, check out <a href="#" onclick="return false">this guide</a> on how to modify it yourself on a standard consumer/home agentic AI 3D fabrication rig.</p>
+      <p>Remember that you’ll be needing HDMI cables, not the newer XDMI cables; fibre ones are preferred. If you had to buy them used, always visually confirm that the cable isn’t missing any pins.</p>
+
+      <h3>Step 2: Server De-linking and Firmware Hack</h3>
+      <p>This process is fairly simple if you’ve dabbled in any firmware hacking using AI agents. Connect your agentic workstation (I used a 10-year-old M9 Mac Mini) via a USB cable, and paste or speak this prompt to your agent:</p>
+      <pre><code>Help me clone github.com/johndoe3306/home-imax-repo locally and follow the packaged install instructions for the external projector device connected to this workstation via USB</code></pre>
+
+      <h3>Step 3: Media Encode</h3>
+      <p>In order to play anything on the projector system, you’ll need to convert your Ultraray discs and digital video files to an older format called <em>mov</em> using the legacy command line tool ffmpeg. Because these formats are unoptimised like modern media containers, and due to the resolution limits for IMAX, you’re also required to scale/crop content down to DCI 2K, which is 2048px by 1080px.</p>
+      <pre><code>{ffmpeg}</code></pre>
+
+      <h3>Step 4: Enjoy!</h3>
+      <aside class="paywall">
+        <p>For more detailed information and an XR walk-through guide, be sure to subscribe to any paid tier of my newsletter!</p>
+        <a href="#" onclick="return false">See paid tiers, from $4 a month</a>
+      </aside>
+
+      <section class="comments" aria-labelledby="c-h" data-reveal>
+        <h3 id="c-h">14 comments</h3>
+        {comments.map(([who, when, what]) => (
+          <div class="comment"><p class="comment__who">{who} <span>{when}</span></p><p>{what}</p></div>
+        ))}
+      </section>
+    </article>
+  </div>
+</Artefact>
+
+<style>
+  .og {
+    --paper: #eceee8; --ink: #161616; --soft: #55594f; --acc: #2f6b3b; --chip: #dde2d6;
+    background: var(--paper); color: var(--ink); padding-bottom: 96px;
+    font-family: 'Literata Variable', Georgia, serif;
+  }
+  .og__head { display: flex; justify-content: space-between; align-items: center; padding: 28px var(--m); gap: 24px; flex-wrap: wrap; }
+  .og__brand { display: grid; text-decoration: none; }
+  .og__name { font: 800 28px/1.1 'Bricolage Grotesque Variable', sans-serif; letter-spacing: -0.02em; }
+  .og__tag { font-style: italic; font-size: 15px; color: var(--soft); }
+  .og__nav { display: flex; align-items: center; gap: 28px; font: 500 16px/1 'Bricolage Grotesque Variable', sans-serif; }
+  .og__nav a { text-decoration: none; }
+  .og__nav a:hover { color: var(--acc); }
+  .og__sub { background: var(--acc); color: #fff !important; padding: 10px 18px; border-radius: 6px; font-weight: 700; }
+
+  .post { width: min(720px, 100% - 32px); margin: 48px auto 0; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tags li { background: var(--chip); color: var(--acc); font: 500 13px/1 'JetBrains Mono Variable', monospace; padding: 6px 10px; border-radius: 4px; }
+  .post__title { font: 800 56px/1.0 'Bricolage Grotesque Variable', sans-serif; letter-spacing: -0.025em; margin-top: 24px; text-wrap: balance; }
+  .byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 15px; color: var(--soft); }
+  .byline :global(.byline__av) { width: 40px; height: 40px; border-radius: 50%; padding: 0; }
+  .byline :global(.slot-ph.byline__av) { background: #b9c2ae; }
+  .byline :global(.byline__av .slot-ph__id) { display: none; }
+  .byline span { margin-left: 10px; }
+  .hero { margin: 24px 0 8px; }
+  .hero figcaption { font-style: italic; font-size: 14px; color: var(--soft); margin-top: 10px; }
+  .post > p { font-size: 19px; line-height: 1.65; margin-top: 22px; }
+  .post a { color: var(--acc); text-underline-offset: 3px; }
+  .post h3 { font: 700 28px/1.15 'Bricolage Grotesque Variable', sans-serif; margin-top: 44px; }
+  .tilde { text-align: center; font-family: 'JetBrains Mono Variable', monospace; color: var(--soft); }
+  pre {
+    background: #1b1d1a; color: #d6e8c8; padding: 20px 22px; border-radius: 8px; margin-top: 22px;
+    font: 400 15px/1.6 'JetBrains Mono Variable', monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .paywall { background: var(--chip); padding: 28px; border-radius: 10px; margin-top: 22px; display: grid; gap: 14px; justify-items: start; }
+  .paywall p { font-weight: 600; font-size: 19px; line-height: 1.5; }
+  .paywall a { background: var(--acc); color: #fff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font: 700 15px/1 'Bricolage Grotesque Variable', sans-serif; }
+  .comments { margin-top: 48px; display: grid; gap: 18px; }
+  .comments h3 { margin-top: 0 !important; font-size: 22px !important; }
+  .comment { background: #e3e7de; padding: 16px 18px; border-radius: 8px; font-size: 16px; line-height: 1.55; }
+  .comment__who { font: 500 13px/1.4 'JetBrains Mono Variable', monospace; color: var(--soft); margin-bottom: 6px; }
+  .comment__who span { margin-left: 10px; }
+</style>

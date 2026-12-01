@@ -1,0 +1,62 @@
+---
+// Shows /public/images/<name>.(jpg|jpeg|png|webp|avif) when the file exists.
+// Until then it renders a labelled placeholder with the slot's name and brief,
+// so the layout is correct before the Midjourney images arrive.
+import fs from 'node:fs';
+import path from 'node:path';
+import { url } from '../lib/site.js';
+
+const {
+  name,
+  label = '',
+  alt = '',
+  ratio = '16 / 9',
+  tone = 'dark',
+  eager = false,
+  fit = 'cover',
+  position = 'center',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const exts = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
+const dir = path.join(process.cwd(), 'public', 'images');
+const found = exts.map((e) => `${name}.${e}`).find((f) => fs.existsSync(path.join(dir, f)));
+const src = found ? url(`images/${found}`) : null;
+---
+{src ? (
+  <img
+    class={`slot-img ${className}`}
+    src={src}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    style={`aspect-ratio:${ratio};object-fit:${fit};object-position:${position}`}
+    {...rest}
+  />
+) : (
+  <div
+    class={`slot-ph slot-ph--${tone} ${className}`}
+    style={`aspect-ratio:${ratio}`}
+    role="img"
+    aria-label={alt || label}
+    {...rest}
+  >
+    <span class="slot-ph__id">{name}</span>
+    <span class="slot-ph__label">{label}</span>
+  </div>
+)}
+
+<style>
+  .slot-img { display: block; width: 100%; height: auto; }
+  .slot-ph {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    width: 100%; padding: 16px; overflow: hidden;
+    font: 500 13px/1.4 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  }
+  .slot-ph--dark { background: #1f1f1f; color: #8e8e8e; }
+  .slot-ph--light { background: #e9e9e6; color: #5a5a5a; }
+  .slot-ph__id { font-weight: 700; color: #f3c4cf; }
+  .slot-ph--light .slot-ph__id { color: #93374f; }
+  .slot-ph__label { max-width: 60ch; }
+</style>

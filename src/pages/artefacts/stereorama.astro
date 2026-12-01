@@ -1,0 +1,141 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/archivo';
+import Artefact from '../../layouts/Artefact.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+
+
+// Seats for the field-of-view diagram, in rows narrowing towards the back.
+const seats = [];
+for (let r = 0; r < 4; r++) for (let c = -6 + r; c <= 6 - r; c++) seats.push([300 + c * 22 - 6, 300 + r * 20]);
+
+const specs = [['3:1', 'ultrawide aspect ratio'], ['6K', 'MicroLED resolution'], ['48', 'frames per second'], ['5000', 'nits, true HDR'], ['0', 'pairs of glasses']];
+const compare = [
+  ['Aspect ratio', '1.90:1', '3:1'],
+  ['3D', 'Polarised glasses', 'No glasses'],
+  ['Display', 'Laser projection', 'MicroLED'],
+  ['Cameras', 'Proprietary capture', 'Open protocol, most digital cinema cameras'],
+];
+---
+<Artefact slug="stereorama">
+  <div class="merlin" data-ui>
+    <ImageSlot name="mj-05" ratio="3 / 1" eager tone="dark"
+      alt="A Stereorama auditorium: a 150-degree MicroLED wall, the audience watching without glasses"
+      label="Stereorama auditorium, 3:1. A 150-degree ultrawide MicroLED wall, audience without glasses, image appears to float in depth." />
+
+    <section class="band band--word" data-reveal>
+      <h2 class="word">STEREORAMA</h2>
+      <div class="word__row">
+        <div class="word__tag">
+          <p class="by">by Merlin Technologies</p>
+          <p class="enter">Enter the age of spatial cinema.</p>
+        </div>
+        <p class="copy">Stereorama auditoriums boast an ultrawide 6K LED screen with a 150-degree field of view, capable of displaying true stereoscopic 3D images without the need for polarised or red-cyan lenses. MicroLED technology enables extreme contrast and colour accuracy beyond traditional laser projectors, while the ultrawide aspect ratio and 3D creates a sense of immersion without sacrificing filmmakers’ ability to creatively compose images.</p>
+      </div>
+    </section>
+
+    <section class="band band--fov" aria-labelledby="fov-h">
+      <div class="fov__text">
+        <p class="fov__big" id="fov-h">150°</p>
+        <h3 class="fov__label">field of view</h3>
+        <p class="fov__copy">The wall wraps your peripheral vision, yet keeps its edges, so directors still compose to a frame.</p>
+      </div>
+      <svg class="fov__svg" viewBox="0 0 600 400" role="img" aria-label="Plan view of a Stereorama auditorium: a 150-degree curved screen in front of the seats">
+        <path class="fov__arc" d="M29.5 257.5 A280 280 0 0 1 570.5 257.5" />
+        <path class="fov__rays" d="M300 330 L29.5 257.5 M300 330 L570.5 257.5" />
+        {seats.map(([x, y]) => <rect x={x} y={y} width="12" height="10" rx="2" class="fov__seat" />)}
+        <circle cx="300" cy="330" r="7" class="fov__eye" />
+      </svg>
+    </section>
+
+    <section class="band band--how" aria-labelledby="how-h">
+      <h3 id="how-h" class="title">How it works</h3>
+      <ol class="flow" data-reveal>
+        <li><strong>Two or more cameras</strong><span>Same model, genlocked, each capturing its own viewpoint</span></li>
+        <li aria-hidden="true" class="arrow">→</li>
+        <li><strong>Merlin compute unit</strong><span>Compact, external; builds the stereoscopic scene</span></li>
+        <li aria-hidden="true" class="arrow">→</li>
+        <li><strong>Stereorama wall</strong><span>3:1 MicroLED, glasses-free 3D</span></li>
+      </ol>
+      <p class="copy">Stereorama works by two (or more) genlocked cameras of the same type capturing multiple viewpoints of a scene, which is then processed externally on our compact compute units to create stereoscopic/spatial scenes. Unlike legacy capture systems such as IMAX, we’ve designed Stereorama to be a modular and open-sourced protocol that is compatible with most modern digital cinema cameras.</p>
+    </section>
+
+    <section class="band band--specs" aria-label="Specifications">
+      <dl class="specs" data-reveal>{specs.map(([b, s]) => <div><dt>{s}</dt><dd>{b}</dd></div>)}</dl>
+    </section>
+
+    <section class="band band--then" aria-labelledby="then-h">
+      <h3 id="then-h" class="title">Then and now</h3>
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col" class="old">IMAX, until 2036</th><th scope="col" class="new">Stereorama</th></tr></thead>
+        <tbody>{compare.map(([k, a, b]) => <tr><th scope="row">{k}</th><td class="old">{a}</td><td class="new">{b}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section class="band band--cta">
+      <p>Now showing in Stereorama: 2001: A Space Odyssey, restored at 16K.</p>
+      <a class="cta" href="#" onclick="return false">Find a Stereorama auditorium</a>
+    </section>
+  </div>
+</Artefact>
+
+<style>
+  .merlin {
+    --p: #f2f2ef; --k: #0b0b0b; --o: #ff4d00; --g: #6b6b6b;
+    background: var(--p); color: var(--k);
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+  }
+  .band { padding: 72px var(--m); }
+  .word {
+    font: 900 calc((100vw - 2 * var(--m)) * 0.1065)/0.9 'Unbounded Variable', sans-serif;
+    letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .word__row { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+  .by { font: 500 18px/1.3 'Unbounded Variable', sans-serif; }
+  .enter { font: 700 28px/1.15 'Unbounded Variable', sans-serif; color: var(--o); margin-top: 8px; }
+  .copy { font-size: 20px; line-height: 1.5; max-width: 66ch; }
+
+  .band--fov {
+    background: var(--k); color: var(--p);
+    display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 56px; align-items: center;
+    min-height: calc((100vw) / 3);
+  }
+  .fov__big { font: 900 160px/0.9 'Unbounded Variable', sans-serif; letter-spacing: -0.04em; color: var(--o); }
+  .fov__label { font: 700 28px/1.2 'Unbounded Variable', sans-serif; margin-top: 12px; }
+  .fov__copy { font-size: 18px; line-height: 1.5; color: #bdbdbd; margin-top: 12px; max-width: 40ch; }
+  .fov__svg { width: 100%; max-width: 720px; justify-self: end; }
+  .fov__arc { fill: none; stroke: var(--o); stroke-width: 10; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2.4s var(--ease) 0.3s forwards; }
+  .fov__rays { fill: none; stroke: var(--p); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .fov__seat { fill: #5a5a5a; }
+  .fov__eye { fill: var(--p); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .title { font: 700 40px/1.1 'Unbounded Variable', sans-serif; margin-bottom: 40px; }
+  .flow { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+  .flow li:not(.arrow) { flex: 1; background: #fff; padding: 24px; display: grid; gap: 6px; }
+  .flow strong { font: 700 20px/1.2 'Unbounded Variable', sans-serif; }
+  .flow span { font-size: 15px; line-height: 1.4; color: var(--g); }
+  .arrow { font: 700 40px/1 'Unbounded Variable', sans-serif; color: var(--o); }
+
+  .band--specs { background: var(--o); padding-block: 56px; }
+  .specs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; }
+  .specs div { display: flex; flex-direction: column-reverse; gap: 8px; }
+  .specs dd { margin: 0; font: 900 64px/0.95 'Unbounded Variable', sans-serif; letter-spacing: -0.03em; }
+  .specs dt { font: 500 16px/1.3 'Unbounded Variable', sans-serif; }
+
+  .band--then { background: var(--k); color: var(--p); }
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+  .compare th, .compare td { text-align: left; padding: 16px 20px; font-size: 20px; }
+  .compare thead th { font: 700 22px/1.2 'Unbounded Variable', sans-serif; }
+  .compare tbody tr:nth-child(odd) { background: #151515; }
+  .compare tbody tr:nth-child(even) { background: #0f0f0f; }
+  .compare tbody th { font-size: 16px; font-weight: 500; color: #9a9a9a; width: 240px; }
+  .compare .old { color: #ff5a63; width: 440px; }
+  .compare thead .new { color: var(--o); }
+  .compare tbody .new { font-weight: 600; }
+
+  .band--cta { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 56px; }
+  .band--cta p { font: 700 24px/1.2 'Unbounded Variable', sans-serif; max-width: 760px; }
+  .cta { background: var(--k); color: var(--p); padding: 18px 28px; font: 700 16px/1 'Unbounded Variable', sans-serif; text-decoration: none; transition: background-color 160ms; }
+  .cta:hover { background: var(--o); color: var(--k); }
+</style>

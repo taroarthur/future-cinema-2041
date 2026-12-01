@@ -1,0 +1,123 @@
+---
+import Artefact from '../../layouts/Artefact.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+import { url } from '../../lib/site.js';
+
+// Posts as Rei wrote them. Media: an image slot, a link card, or nothing.
+const posts = [
+  { text: '5 big things for entertainment this weekend, 8–10 Mar 2041 🧵👇 (1/6)', stamp: '9:41 PM · Mar 7, 2041', m: ['312', '1.4K', '12.4K', '1.2M'] },
+  { text: '🏟️ The Globe opens in LA and London at the same time on Friday. From MSG Entertainment (the Sphere people), it borrows its name from Shakespeare’s theatre and streams sport, gigs and plays live as real-time holograms using 4D volumetric capture. (2/6)', media: { name: 'mj-03', alt: 'Inside The Globe, Los Angeles: a live football match as a life-size hologram on the arena floor', label: 'The Globe: Los Angeles, arena with a live volumetric hologram on the floor. 16:9' }, spatial: true, m: ['98', '640', '5.1K', '880K'] },
+  { text: '🎞️ LA people: 2001: A Space Odyssey, in 3D and restored at 16K, is showing in Stereorama this weekend only at the David Ellison Theatre in the Academy Museum of Motion Pictures 🚀 (3/6)', m: ['41', '302', '3.3K', '610K'] },
+  { text: '🛠️ GitHub user johndoe3306 just open-sourced a firmware hack that turns discarded IMAX Laser projectors into home cinemas. Since IMAX went bankrupt in 2036 🪦 its old hardware sells for about $25K a unit on eBay 📈 (4/6)', link: true, m: ['204', '1.1K', '8.9K', '940K'] },
+  { text: '🍎 Apple TV (10th gen) is finally here: Ultraray and OpenBCI support for $599. The A34 Bionic chip plays lossless 8K stereo 3D from Ultraray discs, and BCI support for immersive, multisensory titles arrives in beta later this year 🧠✨ (5/6)', media: { name: 'mj-04', alt: 'Apple TV (10th generation): a square aluminium box with a long disc slot', label: 'Apple TV (10th generation) with a disc slot, product shot on white, no logos. 16:9' }, m: ['512', '2.2K', '19K', '1.6M'] },
+  { text: '⚖️ After the Supreme Court’s ruling in Pitt v. Skydance, SAG-AFTRA actors earn royalties on AI content made in their likeness. First test: Netflix’s Genflix launches Friday. Prompt a new episode of Friends, Seinfeld, The Big Bang Theory and more 🍿 (6/6)', m: ['1.3K', '3.8K', '22K', '2.0M'] },
+];
+
+const icons = {
+  reply: 'M7 4h10a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5h-4l-5 4v-4H7a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z',
+  repost: 'M4 9V7a3 3 0 0 1 3-3h11M15 1l3 3-3 3M20 15v2a3 3 0 0 1-3 3H6M9 23l-3-3 3-3',
+  like: 'M12 20s-7-4.4-9.2-8.6C1.4 8.7 3 5 6.5 5c2 0 3.5 1.2 5.5 3.2C14 6.2 15.5 5 17.5 5 21 5 22.6 8.7 21.2 11.4 19 15.6 12 20 12 20z',
+  views: 'M4 20V12M10 20V6M16 20v-9M22 20V3',
+  save: 'M6 3h12v18l-6-4-6 4z',
+};
+---
+<Artefact slug="x-thread">
+  <div class="x" data-ui>
+    <article class="embed" aria-label="Thread by Rei Castellanos" data-reveal>
+      <button class="summary" type="button">✦ Summarise this thread</button>
+      {posts.map((p, i) => (
+        <div class="post">
+          <div class="rail">
+            <ImageSlot name="mj-av" ratio="1 / 1" class="avatar" alt="Rei Castellanos" label="" />
+            {i < posts.length - 1 && <span class="line" aria-hidden="true" />}
+          </div>
+          <div class="body">
+            <p class="who">
+              <span class="name">Rei Castellanos</span>
+              <svg class="badge" viewBox="0 0 22 22" aria-label="Verified account"><circle cx="11" cy="11" r="10" fill="#1D9BF0"/><path d="M6.5 11.3l3 3 6-6.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="handle">@reiframes · Mar 7</span>
+            </p>
+            <p class="text">{p.text}</p>
+            {p.media && (
+              <div class="media">
+                <ImageSlot name={p.media.name} ratio="16 / 9" alt={p.media.alt} label={p.media.label} />
+                {p.spatial && <span class="spatial">Spatial</span>}
+              </div>
+            )}
+            {p.link && (
+              <a class="card" href="#" onclick="return false" aria-label="Link preview, github.com">
+                <span class="card__host">github.com</span>
+                <span class="card__title">johndoe3306/home-imax-repo: run a decommissioned IMAX Laser projector at home</span>
+              </a>
+            )}
+            {p.stamp && <p class="stamp">{p.stamp} · <strong>{p.m[3]}</strong> Views</p>}
+            <ul class="actions">
+              {['reply', 'repost', 'like', 'views'].map((k, j) => (
+                <li><button type="button" class={`act act--${k}`} aria-label={k}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[k]} /></svg><span>{p.m[j]}</span>
+                </button></li>
+              ))}
+              <li><button type="button" class="act" aria-label="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.save} /></svg></button></li>
+            </ul>
+          </div>
+        </div>
+      ))}
+      <a class="replies" href="#" onclick="return false">Read 2.4K replies</a>
+    </article>
+  </div>
+</Artefact>
+
+<style>
+  .x {
+    background: #16181c; padding: 96px 16px;
+    display: grid; place-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #e7e9ea;
+  }
+  .embed {
+    width: min(598px, 100%); background: #000; border: 1px solid #2f3336; border-radius: 16px;
+    padding: 16px 16px 12px;
+  }
+  .summary {
+    background: #16181c; border-radius: 999px; padding: 8px 14px; margin-bottom: 12px;
+    font: 600 14px/1 inherit; font-family: inherit; color: #e7e9ea;
+  }
+  .summary:hover { background: #22262b; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .rail { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rail :global(.avatar) { width: 40px; height: 40px; border-radius: 50%; padding: 0; }
+  .rail :global(.avatar .slot-ph__id), .rail :global(.avatar .slot-ph__label) { display: none; }
+  .rail :global(.slot-ph.avatar) { background: #3a2f4a; }
+  .line { width: 2px; flex: 1; background: #333639; min-height: 12px; }
+  .body { padding-bottom: 18px; min-width: 0; }
+  .who { display: flex; align-items: center; gap: 4px; font-size: 15px; line-height: 20px; }
+  .name { font-weight: 700; }
+  .badge { width: 18px; height: 18px; }
+  .handle { color: #71767b; }
+  .text { font-size: 17px; line-height: 1.33; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .media { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; border: 1px solid #2f3336; }
+  .spatial {
+    position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 4px;
+    background: rgba(0, 0, 0, 0.75); font-size: 13px; font-weight: 700;
+  }
+  .card {
+    display: grid; gap: 2px; margin-top: 12px; padding: 12px 16px; border: 1px solid #2f3336; border-radius: 16px;
+    text-decoration: none; color: inherit;
+  }
+  .card:hover { background: #080808; }
+  .card__host { font-size: 13px; color: #71767b; }
+  .card__title { font-size: 15px; line-height: 1.3; }
+  .stamp { margin-top: 14px; font-size: 15px; color: #71767b; }
+  .stamp strong { color: #e7e9ea; font-weight: 700; }
+  .actions { display: flex; justify-content: space-between; margin-top: 10px; max-width: 460px; }
+  .act { display: flex; align-items: center; gap: 4px; color: #71767b; font-size: 13px; border-radius: 999px; padding: 2px 6px 2px 2px; transition: color 150ms; }
+  .act svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .act--reply:hover, .act--views:hover { color: #1d9bf0; }
+  .act--repost:hover { color: #00ba7c; }
+  .act--like:hover { color: #f91880; }
+  .replies {
+    display: block; width: fit-content; margin: 8px auto 4px; padding: 8px 16px;
+    border: 1px solid #2f3336; border-radius: 999px; color: #1d9bf0; font-weight: 700; font-size: 15px; text-decoration: none;
+  }
+  .replies:hover { background: rgba(29, 155, 240, 0.1); }
+</style>

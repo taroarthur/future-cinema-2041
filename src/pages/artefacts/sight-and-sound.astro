@@ -1,0 +1,108 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/inter';
+import Artefact from '../../layouts/Artefact.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+
+const credits = [['Director', 'Taro Arthur'], ['Year', '2028'], ['Country', 'USA'], ['Running time', '32 minutes'], ['Budget', '$3,000'], ['Format', 'Digital IMAX 3D, 1.90:1'], ['Seen at', 'OMNIMAX, Tijuana']];
+const more = [
+  ['mj-08', 'Hamlet at The Globe, London: the first great volumetric stage performance', 'By Femi Adeyemi', 'Volumetric Hamlet hologram on an arena floor, 16:9'],
+  ['mj-09', 'Genflix: prompting Seinfeld back to life is funnier than it should be', 'By Noor Haddad', 'An empty 1990s-style sitcom apartment set on a sound stage, 16:9'],
+];
+---
+<Artefact slug="sight-and-sound">
+  <div class="ss" data-ui>
+    <header class="ss__top">
+      <span class="ss__mark">Sight and Sound</span>
+      <nav aria-label="Site">{['Watch and discover', 'Learning and training', 'Funding and industry', 'Become a Member', 'Shop'].map((l) => <a href="#" onclick="return false">{l}</a>)}</nav>
+    </header>
+
+    <div class="ss__wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="#" onclick="return false">Watch and discover</a> / <a href="#" onclick="return false">Sight and Sound</a> / <a href="#" onclick="return false">Reviews</a></nav>
+
+      <header class="head" data-reveal>
+        <span class="label">Second look</span>
+        <h2 class="title">Bravo, revisited 13 years later: origins of spatial cinema</h2>
+        <p class="standfirst">Seen once more in IMAX 3D, the hard way, Taro Arthur’s $3,000 student thesis looks less like a curiosity and more like a blueprint for the glasses-free cinema he would go on to build.</p>
+        <p class="byline"><strong>By Imogen Achterberg</strong> <time datetime="2041-03-05">5 March 2041</time></p>
+      </header>
+
+      <figure class="still">
+        <ImageSlot name="mj-07" ratio="16 / 9" tone="light" eager alt="Bravo (2028): Aion in a neon Los Angeles at the dawn of the 22nd century" label="Bravo (2028) film still: Aion in a cyberpunk Los Angeles, 2100. 16:9" />
+        <figcaption>Bravo (2028)</figcaption>
+      </figure>
+
+      <div class="body">
+        <div class="text">
+          <p>I recently had the chance to see a rare version of <em>Bravo</em> in IMAX 3D at the OMNIMAX in Tijuana, Baja California – the last IMAX theatre still in operation (though unofficially), thanks to private donations and contributions from hacker-technologist groups.</p>
+          <p>Conceived in 2024 and created between the summer of 2026 and the spring of 2028, <em>Bravo</em> is Taro Arthur’s thesis film from his time at the USC School of Cinematic Arts. Boasting a 32-minute runtime despite a meager budget of $3,000, <em>Bravo</em> is a sci-fi short dubbed ‘the second coming of THX1138’ set at the dawn of the 22nd century in a cyberpunk Los Angeles. The plot follows the story of Aion, a genetically engineered assassin whose memory resets every 17 minutes; he grapples with an existential crisis while on a job for the incumbent techno-authoritarian government.</p>
+          <p>Currently known for leading Merlin Technologies and pioneering glasses-free 3D with Stereorama, the origins of Arthur’s technologically-oriented filmmaking can be seen throughout the short. An even split between shooting on-location in LA and in a makeshift volumetric capture stage at the Zemeckis Center for Digital Arts at USC, Arthur captured authentic actor performances using 4D Gaussian splatting rigs, which serves as the emotional backbone of the spectacle. According to an earlier interview with the director, early implementations of neural rendering technology and an agentic digital effects team helped transform the captured footage into a dazzling cyberpunk city inspired by his formative experiences growing up in Tokyo and watching films such as <em>Ghost in the Shell</em> (1995) and <em>Blade Runner</em> (1982).</p>
+          <blockquote class="pull"><p>Make the movie look beautiful, but only as high-quality as the intended format is.</p></blockquote>
+          <p>Presentation is especially important for the experience of <em>Bravo</em>. In its original Digital IMAX format, the film has an aspect ratio of 1.90 and requires 3D glasses to view the spatial effects. Due to the more square aspect ratio, much of the immersion happens on the sagittal ‘Z-axis’ plane with constrained, boxy compositions, showcasing Arthur’s earlier philosophy of <em>filling the frame</em> with as much visual information as possible. In this sense, the experience is closer to that of watching direct-to-video Netflix productions on Ultraray, which show stereoscopic 3D on 16:9 flatscreen TVs. That said, the visual foundations for Stereorama are apparent in the way Arthur composes the shots in <em>Bravo</em>. By acknowledging the bounded frame, the visual language of the film is reminiscent of framed paintings, as opposed to the centre-punching seen in IMAX pictures of the time. Evident in the ultrawide – as opposed to ultra-tall – design of the Stereorama screen, Arthur’s subsequent works show a more matured mediation between immersive (VR) filmmaking practices and traditional cinema.</p>
+          <p>What’s also surprising is how well Arthur hides the flaws of early generative video in the idiosyncrasies of laser projection. While the advanced HDR display technology of Ultraray and Stereorama are inevitably ruthless in exposing the noisy artifacts and fuzzy 4K-mastered video, watching <em>Bravo</em> as intended allowed me to focus more on the temporal and spatial elements. <em>Bravo</em> might thus be seen as a lesson for all young filmmakers aspiring to tell immersive stories: make the movie look beautiful, but only as high-quality as the intended format is.</p>
+        </div>
+        <aside class="credits" aria-label="Credits">
+          <p class="credits__title">Bravo</p>
+          <dl>{credits.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </aside>
+      </div>
+
+      <section class="more" aria-labelledby="more-h" data-reveal>
+        <h3 id="more-h">More reviews</h3>
+        <div class="more__grid">
+          {more.map(([img, t, by, label]) => (
+            <a class="teaser" href="#" onclick="return false">
+              <ImageSlot name={img} ratio="16 / 9" tone="light" alt="" label={label} />
+              <span class="label">Reviews</span>
+              <span class="teaser__t">{t}</span>
+              <span class="teaser__by">{by}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Artefact>
+
+<style>
+  .ss { --ink: #111; --soft: #5c5c5c; --tint: #f3f3f1; background: #fff; color: var(--ink); padding-bottom: 96px; font-family: 'Inter Variable', system-ui, sans-serif; }
+  .ss__top { background: #111; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--m); gap: 24px; flex-wrap: wrap; }
+  .ss__mark { font: 700 22px/1 'Source Serif 4 Variable', Georgia, serif; }
+  .ss__top nav { display: flex; gap: 28px; flex-wrap: wrap; }
+  .ss__top a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .ss__top a:hover { text-decoration: underline; }
+  .ss__wrap { width: min(1200px, 100% - 32px); margin: 0 auto; padding-top: 40px; }
+  .crumb { font-size: 14px; color: var(--soft); }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  .head { max-width: 880px; margin-top: 28px; display: grid; gap: 18px; justify-items: start; }
+  .label { background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; padding: 5px 10px; }
+  .title { font: 700 54px/1.05 'Source Serif 4 Variable', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .standfirst { font: 400 24px/1.4 'Source Serif 4 Variable', Georgia, serif; }
+  .byline { font-size: 15px; color: var(--soft); }
+  .byline strong { color: var(--ink); margin-right: 14px; }
+  .still { margin: 28px 0 0; }
+  .still figcaption { font-size: 13px; color: var(--soft); margin-top: 10px; }
+  .body { display: grid; grid-template-columns: 720px 1fr; gap: 64px; margin-top: 40px; align-items: start; }
+  .text { font: 400 19px/1.6 'Source Serif 4 Variable', Georgia, serif; display: grid; gap: 22px; }
+  .pull { border-left: 4px solid var(--ink); padding: 8px 0 8px 28px; margin: 12px 0; }
+  .pull p { font-style: italic; font-size: 30px; line-height: 1.3; }
+  .credits { background: var(--tint); padding: 24px; position: sticky; top: 24px; }
+  .credits__title { font: 700 26px/1.2 'Source Serif 4 Variable', Georgia, serif; margin-bottom: 14px; }
+  .credits dl { display: grid; gap: 14px; margin: 0; }
+  .credits dt { font-weight: 600; font-size: 13px; color: var(--soft); }
+  .credits dd { margin: 2px 0 0; font: 400 17px/1.35 'Source Serif 4 Variable', Georgia, serif; }
+  .more { margin-top: 72px; }
+  .more h3 { font: 700 28px/1.2 'Source Serif 4 Variable', Georgia, serif; margin-bottom: 20px; }
+  .more__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .teaser { display: grid; gap: 10px; justify-items: start; text-decoration: none; color: inherit; }
+  .teaser__t { font: 700 22px/1.2 'Source Serif 4 Variable', Georgia, serif; }
+  .teaser:hover .teaser__t { text-decoration: underline; }
+  .teaser__by { font-size: 14px; color: var(--soft); }
+  @media (max-width: 1100px) {
+    .body { grid-template-columns: 1fr; }
+    .credits { position: static; }
+    .more__grid { grid-template-columns: 1fr; }
+  }
+</style>

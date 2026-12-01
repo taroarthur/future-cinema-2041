@@ -1,0 +1,62 @@
+---
+// The frame around every artefact: bar, exhibit label and heading, the skin
+// (slot), then a design-fiction line with previous and next.
+import Base from './Base.astro';
+import { artefacts, bySlug, url } from '../lib/site.js';
+
+const { slug } = Astro.props;
+const a = bySlug(slug);
+const prev = artefacts[a.n - 2];
+const next = artefacts[a.n];
+---
+<Base title={`${a.short} · Future Cinema 2041`} description={a.lead} noindex>
+  <header class="bar">
+    <a class="bar__mark" href={url('/')}>Future Cinema 2041</a>
+    <span class="bar__count">Artefact {a.n} of 5</span>
+    <nav class="bar__links" aria-label="Artefacts">
+      {prev ? <a href={url(`artefacts/${prev.slug}/`)}>Previous</a> : <span class="muted t-label">Previous</span>}
+      {next ? <a href={url(`artefacts/${next.slug}/`)}>Next</a> : <a href={url('/#artefacts')}>All five</a>}
+    </nav>
+  </header>
+
+  <section class="exhibit-head wrap split" data-reveal>
+    <div class="exhibit">
+      <p class="exhibit__title">{a.title}</p>
+      <p class="exhibit__kind">{a.kind}</p>
+      <p class="exhibit__format">{a.format}</p>
+      <p class="exhibit__found">{a.found}</p>
+    </div>
+    <div class="exhibit-head__main">
+      <h1 class="t-head">{a.short}</h1>
+      <p class="t-lead">{a.lead}</p>
+    </div>
+  </section>
+
+  <main class="skin" id="artefact">
+    <slot />
+  </main>
+
+  <footer class="closer wrap">
+    <p class="muted">Design fiction. This artefact, and everything dated 2041 in it, is invented.</p>
+    <nav class="closer__nav" aria-label="More artefacts">
+      {prev && <a href={url(`artefacts/${prev.slug}/`)}>Previous: {prev.short}</a>}
+      {next ? <a class="closer__next" href={url(`artefacts/${next.slug}/`)}>Next: {next.short}</a>
+            : <a class="closer__next" href={url('/')}>Back to Future Cinema 2041</a>}
+    </nav>
+  </footer>
+</Base>
+
+<style>
+  .exhibit-head { padding-top: 72px; padding-bottom: 80px; }
+  .exhibit-head__main { display: grid; gap: 20px; }
+  .exhibit-head__main .t-lead { max-width: 44ch; }
+  .skin { display: block; }
+  .closer {
+    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding-block: 56px; font-size: 16px;
+  }
+  .closer__nav { display: flex; gap: 40px; font: 500 16px/1.3 var(--display); }
+  .closer__nav a { text-decoration: none; }
+  .closer__nav a:hover { color: var(--sakura); }
+  .closer__next { font-weight: 700; color: var(--sakura); }
+</style>

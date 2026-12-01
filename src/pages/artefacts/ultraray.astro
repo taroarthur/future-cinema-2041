@@ -1,0 +1,111 @@
+---
+import Artefact from '../../layouts/Artefact.astro';
+
+const steps = [
+  {
+    h: 'Plug your Apple TV in and turn on your TV',
+    p: [
+      'To set up your Apple TV, you need a 3DTV or VR display with an XDMI port, and an XDMI cable. Note that the 10th generation Apple TV with Ultraray models don’t need a personal internet connection.',
+      'Plug your Apple TV into power and connect it to your 3DTV with an XDMI cable. To watch movies in Immersive Mode, make sure your BCI device has OpenBCI protocol 5.0 or above.',
+    ],
+    fig: 'A line drawing of Apple TV (10th generation) from the back, with the XDMI and power ports highlighted.',
+  },
+  {
+    h: 'Choose your language and turn on Siri AI',
+    p: ['Swipe up or down on the multi-touch surface of your Apple TV Remote to find your language and country or region. To choose an option, highlight it and tap anywhere on the surface. If you have an Apple TV Remote with Eye-tracking, simply look at the option and blink to select it.'],
+    fig: 'A line drawing of the Apple TV Remote with Eye-tracking, with the touch surface and eye sensor highlighted.',
+  },
+  {
+    h: 'Sign in with your Apple Account',
+    p: ['To automatically add your Apple Account settings to your Apple TV, choose Set Up with iPhone or Vision Pro. Then unlock your iPhone or Vision Pro and follow the onscreen instructions.'],
+    fig: 'Line drawings of iPhone and Vision Pro, each linked to Apple TV by a dotted arc.',
+  },
+  {
+    h: 'Connect your BCI device (optional)',
+    p: ['Apple TV with Ultraray now supports automatic BCI device recognition from OpenBCI protocol 5.0. Focus your consciousness on the physical Apple TV device until a dialog appears on-screen. Select your BCI device using your Remote and follow the on-screen instructions.'],
+    fig: 'A line drawing of an OpenBCI headband beside Apple TV, with the on-screen dialog highlighted.',
+  },
+  {
+    h: 'Insert Ultraray disc',
+    p: ['Find the long horizontal opening on the Apple TV box and insert an Ultraray disc to start watching your favourite shows and movies.'],
+    fig: 'A line drawing of Apple TV from the front, with an Ultraray disc sliding into the horizontal slot.',
+  },
+];
+const nav = ['Store', 'Mac', 'iPad', 'iPhone', 'Watch', 'Vision', 'AirPods', 'TV & Home', 'Entertainment', 'Accessories', 'Support'];
+---
+<Artefact slug="ultraray">
+  <div class="apple" data-ui>
+    <nav class="gnav" aria-label="Global"><ul>{nav.map((l) => <li><a href="#" onclick="return false">{l}</a></li>)}</ul></nav>
+    <div class="lnav"><div class="inner"><span class="lnav__title">Apple TV Support</span><a href="#" onclick="return false">Search Support</a></div></div>
+
+    <article class="article">
+      <h2 class="h1">Apple TV (10th generation) with Ultraray: Quick Start Guide</h2>
+      <p class="intro">Plug your Apple TV into power, connect it to your 3DTV with an XDMI cable, then follow the onscreen steps.</p>
+
+      <ol class="steps" data-reveal>
+        {steps.map((s, i) => (
+          <li class="step">
+            <h3 class="h2">{s.h}</h3>
+            {s.p.map((t) => <p>{t}</p>)}
+            <figure class="diagram">
+              <canvas data-model={i + 1} aria-label={s.fig} role="img"></canvas>
+              <figcaption><span class="fallback">{s.fig}</span><span class="hint">Drag to turn the model.</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+
+      <div class="helpful">
+        <span>Helpful?</span>
+        <button type="button">Yes</button>
+        <button type="button">No</button>
+      </div>
+      <p class="published">Published Date: March 4, 2041</p>
+    </article>
+
+    <footer class="afoot"><div class="inner"><span>Support › Apple TV › Set up</span><span>United States</span></div></footer>
+  </div>
+</Artefact>
+
+<script>
+  import '../../scripts/ultraray-models.js';
+</script>
+
+<style>
+  .apple {
+    --ink: #1d1d1f; --sub: #6e6e73; --blue: #0066cc; --tint: #f5f5f7;
+    background: #fff; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .gnav { background: var(--tint); }
+  .gnav ul { display: flex; justify-content: center; gap: 36px; padding: 14px 16px; flex-wrap: wrap; }
+  .gnav a { font-size: 12px; color: #333336; text-decoration: none; }
+  .gnav a:hover { color: var(--ink); }
+  .inner { width: min(980px, 100% - 32px); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .lnav { padding: 14px 0; border-bottom: 1px solid #d2d2d7; }
+  .lnav__title { font-size: 21px; font-weight: 600; letter-spacing: 0.01em; }
+  .lnav a { font-size: 14px; color: var(--sub); text-decoration: none; }
+  .article { width: min(692px, 100% - 32px); margin: 0 auto; padding: 64px 0 120px; }
+  .h1 { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+  .intro { font-size: 19px; line-height: 1.47; margin-top: 24px; }
+  .steps { list-style: decimal; padding-left: 0; counter-reset: s; }
+  .step { list-style: none; counter-increment: s; margin-top: 48px; }
+  .h2 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: 0.004em; margin-bottom: 14px; }
+  .h2::before { content: counter(s) '. '; }
+  .step p { font-size: 17px; line-height: 1.47; margin-top: 12px; }
+  .diagram { margin: 24px 0 0; background: var(--tint); border-radius: 18px; overflow: hidden; }
+  .diagram canvas { width: 100%; aspect-ratio: 16 / 9; cursor: grab; touch-action: pan-y; }
+  .diagram canvas:active { cursor: grabbing; }
+  .diagram figcaption { padding: 0 20px 16px; font-size: 12px; color: var(--sub); }
+  .hint { display: none; }
+  .diagram.is-live .fallback { display: none; }
+  .diagram.is-live .hint { display: inline; }
+  .helpful { display: flex; align-items: center; gap: 16px; margin-top: 56px; font-size: 17px; font-weight: 600; }
+  .helpful button {
+    font-size: 14px; font-weight: 400; color: var(--blue); border: 1px solid #d2d2d7; border-radius: 999px; padding: 8px 18px;
+  }
+  .helpful button:hover { border-color: var(--blue); }
+  .published { font-size: 12px; color: var(--sub); margin-top: 24px; }
+  .afoot { background: var(--tint); padding: 24px 0 40px; font-size: 12px; color: var(--sub); }
+</style>
