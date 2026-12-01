@@ -24,6 +24,8 @@ uniform float uFalloff;    // how fast brightness changes with distance
 uniform float uLo;         // ramp floor 0..1
 uniform float uHi;         // ramp ceiling 0..1
 uniform float uGrain;
+uniform vec3  uPool;       // where the light collects: x, y (band units), radius (band heights)
+uniform float uFloor;      // brightness outside the pool, 0..1 (keeps text areas dark)
 
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float hash1(float x) { return fract(sin(x * 91.7) * 43758.5453); }
@@ -73,6 +75,7 @@ void main() {
     float s = r * uCount - t * 0.08;
     float f = fract(s);
     float lift = exp(-r * uFalloff) * uExposure;          // brighter towards the origin
+    lift *= smoothstep(0.1, 0.5, r);                      // dark at the very centre, so a figure there reads
     float sideGlow = smoothstep(0.2, 1.0, abs(p.x) / max(r, 1e-3)); // rings glow at their flanks
     float x = pow(f, 2.6) * (lift + sideGlow * lift * 0.6);
     col = ramp(mix(uLo, uHi, clamp(x, 0.0, 1.0)));
@@ -82,6 +85,11 @@ void main() {
     col += vec3(0.92, 0.96, 1.0) * rim * lift * 0.55 * uHi;
     col += vec3(0.95, 0.70, 0.55) * fringe * lift * 0.35 * uHi;
   }
+
+  // Keep the light in one pool so the type and panels sit on a dark, quiet field.
+  vec2 dp = (vUv - uPool.xy) * vec2(uAspect, 1.0);
+  float pool = exp(-dot(dp, dp) / max(uPool.z * uPool.z, 1e-4));
+  col = mix(vec3(0.027, 0.016, 0.055), col, mix(uFloor, 1.0, pool));
 
   float g = (hash2(vUv * 1931.0 + vec2(t * 0.37, t * 0.53)) - 0.5) * uGrain;
   col += vec3(g) + vec3((hash2(vUv.yx * 977.0) - 0.5) / 255.0);

@@ -48,6 +48,8 @@ function init() {
         gl.uniform1f(prog.u('uLo'), p.lo);
         gl.uniform1f(prog.u('uHi'), p.hi);
         gl.uniform1f(prog.u('uGrain'), P._shared.grain);
+        gl.uniform3f(prog.u('uPool'), ...(p.pool ?? [0.5, 0.5, 10]));
+        gl.uniform1f(prog.u('uFloor'), p.floor ?? 1);
         draw();
         blit(c2d, w, h);
       },

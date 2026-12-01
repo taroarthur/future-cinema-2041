@@ -71,10 +71,10 @@
     "rim": 0.55
   },
   "lightPleats": {
-    "_note": "Stereorama band grounds, after the two reference photographs (pleated ray fan, concentric light arcs). origin in band units (x across, y down, may sit outside 0..1). lo/hi clamp the colour ramp: dark bands stay low behind light type, the specs band stays high behind dark type.",
+    "_note": "Stereorama band grounds, after the two reference photographs (pleated ray fan, concentric light arcs). origin in band units (x across, y down, may sit outside 0..1). lo/hi clamp the colour ramp: dark bands stay low behind light type, the specs band stays high behind dark type. pool = where the light collects [x, y, radius in band heights]; outside it brightness falls to floor, so text areas stay dark.",
     "_shared": {
       "speed": 0.35,
-      "grain": 0.045
+      "grain": 0.03
     },
     "wordmark": {
       "mode": "rays",
@@ -86,19 +86,31 @@
       "exposure": 1.3,
       "falloff": 0.75,
       "lo": 0.0,
-      "hi": 0.56
+      "hi": 0.5,
+      "pool": [
+        0.98,
+        0.05,
+        0.75
+      ],
+      "floor": 0.22
     },
     "fieldOfView": {
       "mode": "arcs",
       "origin": [
-        0.74,
-        1.35
+        0.72,
+        0.8
       ],
-      "count": 4.6,
-      "exposure": 1.35,
-      "falloff": 0.5,
+      "count": 5.5,
+      "exposure": 1.2,
+      "falloff": 1.4,
       "lo": 0.0,
-      "hi": 0.66
+      "hi": 0.52,
+      "pool": [
+        0.72,
+        0.8,
+        0.95
+      ],
+      "floor": 0.12
     },
     "howItWorks": {
       "mode": "rays",
@@ -110,7 +122,13 @@
       "exposure": 1.25,
       "falloff": 0.7,
       "lo": 0.0,
-      "hi": 0.6
+      "hi": 0.5,
+      "pool": [
+        1.0,
+        1.0,
+        0.7
+      ],
+      "floor": 0.16
     },
     "specs": {
       "mode": "rays",
@@ -118,11 +136,17 @@
         0.5,
         2.6
       ],
-      "count": 8,
+      "count": 6,
       "exposure": 1.1,
       "falloff": 0.6,
-      "lo": 0.5,
-      "hi": 1.0
+      "lo": 0.58,
+      "hi": 0.86,
+      "pool": [
+        0.5,
+        0.5,
+        10
+      ],
+      "floor": 1.0
     },
     "thenAndNow": {
       "mode": "arcs",
@@ -134,7 +158,13 @@
       "exposure": 1.25,
       "falloff": 0.6,
       "lo": 0.0,
-      "hi": 0.55
+      "hi": 0.48,
+      "pool": [
+        1.0,
+        0.0,
+        0.6
+      ],
+      "floor": 0.14
     },
     "callToAction": {
       "mode": "rays",
@@ -146,7 +176,13 @@
       "exposure": 1.3,
       "falloff": 0.7,
       "lo": 0.0,
-      "hi": 0.7
+      "hi": 0.55,
+      "pool": [
+        0.62,
+        0.6,
+        0.55
+      ],
+      "floor": 0.18
     }
   }
 }
