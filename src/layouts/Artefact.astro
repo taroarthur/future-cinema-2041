@@ -1,8 +1,8 @@
 ---
-// The frame around every artefact: bar, exhibit label and heading, the skin
-// (slot), then a design-fiction line with previous and next.
+// The frame around every artefact (v2): frame bar, exhibit header on the
+// projector lens, the skin (slot), then the design-fiction closer.
 import Base from './Base.astro';
-import { artefacts, bySlug, url } from '../lib/site.js';
+import { artefacts, bySlug, url, idx } from '../lib/site.js';
 
 const { slug } = Astro.props;
 const a = bySlug(slug);
@@ -10,25 +10,26 @@ const prev = artefacts[a.n - 2];
 const next = artefacts[a.n];
 ---
 <Base title={`${a.short} · Future Cinema 2041`} description={a.lead} noindex>
-  <header class="bar">
-    <a class="bar__mark" href={url('/')}>Future Cinema 2041</a>
-    <span class="bar__count">Artefact {a.n} of 5</span>
-    <nav class="bar__links" aria-label="Artefacts">
-      {prev ? <a href={url(`artefacts/${prev.slug}/`)}>Previous</a> : <span class="muted t-label">Previous</span>}
-      {next ? <a href={url(`artefacts/${next.slug}/`)}>Next</a> : <a href={url('/#artefacts')}>All five</a>}
+  <header class="fbar">
+    <a class="mark" href={url('/')}>Future Cinema 2041</a>
+    <span class="fbar__count">{idx(a.n)} of {idx(artefacts.length)}</span>
+    <nav class="fbar__nav" aria-label="Artefacts">
+      {prev ? <a class="fbar__prev" href={url(`artefacts/${prev.slug}/`)}>Previous</a> : <span>Previous</span>}
+      {next ? <a class="fbar__next" href={url(`artefacts/${next.slug}/`)}>Next</a> : <a class="fbar__next" href={url('/#artefacts')}>All five</a>}
     </nav>
   </header>
 
-  <section class="exhibit-head wrap split" data-reveal>
-    <div class="exhibit">
+  <section class="xhead" data-lens="exhibitHeader">
+    <div class="exhibit" data-reveal>
+      <p class="exhibit__n">{idx(a.n)}</p>
       <p class="exhibit__title">{a.title}</p>
       <p class="exhibit__kind">{a.kind}</p>
       <p class="exhibit__format">{a.format}</p>
       <p class="exhibit__found">{a.found}</p>
     </div>
-    <div class="exhibit-head__main">
-      <h1 class="t-head">{a.short}</h1>
-      <p class="t-lead">{a.lead}</p>
+    <div class="xhead__main" data-reveal>
+      <h1 class="xhead__h">{a.heading ?? a.short}</h1>
+      <p class="xhead__lead">{a.lead}</p>
     </div>
   </section>
 
@@ -36,27 +37,30 @@ const next = artefacts[a.n];
     <slot />
   </main>
 
-  <footer class="closer wrap">
-    <p class="muted">Design fiction. This artefact, and everything dated 2041 in it, is invented.</p>
-    <nav class="closer__nav" aria-label="More artefacts">
-      {prev && <a href={url(`artefacts/${prev.slug}/`)}>Previous: {prev.short}</a>}
-      {next ? <a class="closer__next" href={url(`artefacts/${next.slug}/`)}>Next: {next.short}</a>
-            : <a class="closer__next" href={url('/')}>Back to Future Cinema 2041</a>}
-    </nav>
+  <footer class="closer">
+    <p>Design fiction. This artefact, and everything dated 2041 in it, is invented.</p>
+    {next ? <a class="closer__next" href={url(`artefacts/${next.slug}/`)}>Next {idx(next.n)}: {next.short}</a>
+          : <a class="closer__next" href={url('/')}>Back to Future Cinema 2041</a>}
   </footer>
 </Base>
 
 <style>
-  .exhibit-head { padding-top: 72px; padding-bottom: 80px; }
-  .exhibit-head__main { display: grid; gap: 20px; }
-  .exhibit-head__main .t-lead { max-width: 44ch; }
+  .xhead {
+    display: grid; grid-template-columns: calc(605px - var(--m)) minmax(0, 1fr);
+    padding: 96px var(--m) 120px; min-height: 360px;
+  }
+  .xhead__main { display: grid; gap: 28px; align-content: start; }
+  .xhead__h {
+    font: 400 72px/0.95 var(--display); letter-spacing: -0.02em; text-transform: uppercase;
+    color: var(--frost); max-width: 11.5em; text-wrap: balance;
+  }
+  .xhead__lead { font: 300 24px/1.4 var(--text); color: var(--frost); max-width: 28em; }
   .skin { display: block; }
   .closer {
-    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
-    padding-block: 56px; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+    padding: 56px var(--m); background: var(--abyss); border-top: 1px solid var(--hairline);
+    font: 400 14px/1.4 var(--text); color: var(--ice);
   }
-  .closer__nav { display: flex; gap: 40px; font: 500 16px/1.3 var(--display); }
-  .closer__nav a { text-decoration: none; }
-  .closer__nav a:hover { color: var(--sakura); }
-  .closer__next { font-weight: 700; color: var(--sakura); }
+  .closer__next { font-weight: 500; color: var(--frost); text-decoration: none; }
+  .closer__next:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>

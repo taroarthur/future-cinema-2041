@@ -35,6 +35,7 @@ export const artefacts = [
     n: 3,
     slug: 'stereorama',
     short: 'Stereorama',
+    heading: 'The Stereorama infographic', // the exhibit h1, from the approved Figma frame
     title: 'Stereorama: enter the age of spatial cinema',
     kind: 'Promotional infographic, Merlin Technologies, 2041',
     format: '3:1, the Stereorama wall',
@@ -68,5 +69,8 @@ export const artefacts = [
     lead: 'A critic revisits the student film whose director went on to build Stereorama. It is the artefact that turns 2026–28 into history.',
   },
 ];
+
+/** Two-digit index as the frame writes it: (01) … (05). */
+export const idx = (n) => `(${String(n).padStart(2, '0')})`;
 
 export const bySlug = (slug) => artefacts.find((a) => a.slug === slug);

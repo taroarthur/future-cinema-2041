@@ -37,8 +37,7 @@ Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.
 
 | File name | Where it appears | Shown at | Prompt |
 |---|---|---|---|
-| `mj-01` | Landing masthead | 3:1 | MJ-01 |
-| `mj-07` | Review hero, and the landing format switcher | 16:9 (re-cropped to 1.90:1 and 3:1) | MJ-07 |
+| `mj-07` | Review hero | 16:9 | MJ-07 |
 | `mj-03` | X thread, post 2: The Globe | 16:9 | MJ-03 |
 | `mj-04` | X thread, post 5: Apple TV | 16:9 | MJ-04 |
 | `mj-05` | Stereorama, top band | 3:1 | MJ-05 |
@@ -55,20 +54,26 @@ Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.
 | `ditl-1300` | 1:00–7:00pm (agent fleet) | 4:5 | from your DITL draft |
 | `thumb-x-thread`, `thumb-ultraray`, `thumb-stereorama`, `thumb-imax-blog`, `thumb-sight-and-sound` | Landing reel | each artefact's own ratio | screenshots of the finished pages |
 
-Export at roughly 2× the shown size (a 3:1 masthead at 2880 × 960, for example) and compress to WebP or a quality-80 JPEG.
+Export at roughly 2× the shown size (the 3:1 Stereorama band at 2880 × 960, for example) and compress to WebP or a quality-80 JPEG.
 
 ## Where things live
 
 ```
 src/
   lib/site.js              artefact list and base-path helper
-  layouts/Base.astro       html shell, self-hosted fonts, entrance motion
+  lib/images.js            finds files in public/images/
+  layouts/Base.astro       html shell, self-hosted fonts, entrance motion, lens backgrounds
   layouts/Artefact.astro   the frame around every artefact
   components/ImageSlot.astro
   styles/frame.css         tokens and frame styles
+  scripts/gl/              shared WebGL2 engine, the four shaders and their presets
+  scripts/landing.js       reel, cube panel, day picture, timeline lens
+  scripts/cube.js          the glass cube (three.js), loaded when it nears the screen
+  scripts/mesh-gradient.js Stereorama mesh bands
   scripts/ultraray-models.js   three.js line models for the Ultraray guide
   pages/index.astro        landing
   pages/artefacts/*.astro  the five artefacts, each with its own scoped styles
+public/media/cube-stage.webp   the cube still, shown when WebGL2 is unavailable
 .github/workflows/deploy.yml
 ```
 

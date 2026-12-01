@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/mona-sans';
+import '@fontsource-variable/zalando-sans-expanded';
 import '../styles/frame.css';
 import { url } from '../lib/site.js';
 
@@ -20,7 +19,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#03060F" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
@@ -38,6 +37,10 @@ const {
         { rootMargin: '0px 0px -10% 0px' },
       );
       groups.forEach((g) => io.observe(g));
+    </script>
+    <script>
+      // Projector-lens backgrounds on any [data-lens] element (shared WebGL2 context).
+      import '../scripts/gl/lens.js';
     </script>
   </body>
 </html>

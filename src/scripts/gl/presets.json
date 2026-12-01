@@ -1,0 +1,369 @@
+{
+  "projectorLens": {
+    "_figmaNodes": "Hero 46:177 \u00b7 Cube stage 57:131 \u00b7 Day picture 49:191 \u00b7 Exhibit header 51:130 / 60:137",
+    "background": "#03060F",
+    "hero": {
+      "origin": [
+        64,
+        40
+      ],
+      "intensity": 1.05,
+      "spread": 0.5,
+      "density": 9,
+      "rings": 4,
+      "streak": 0.6,
+      "dispersion": 0.06,
+      "speed": 0.5
+    },
+    "cubeStage": {
+      "origin": [
+        50,
+        50
+      ],
+      "intensity": 0.75,
+      "spread": 0.4,
+      "density": 9,
+      "rings": 0,
+      "streak": 0.4,
+      "dispersion": 0.06,
+      "speed": 0.5
+    },
+    "dayPicture": {
+      "origin": [
+        30,
+        62
+      ],
+      "intensity": 0.95,
+      "spread": 0.55,
+      "density": 8,
+      "rings": 3,
+      "streak": 0.6,
+      "dispersion": 0.06,
+      "speed": 0.5
+    },
+    "exhibitHeader": {
+      "origin": [
+        95,
+        82
+      ],
+      "intensity": 0.7,
+      "spread": 0.35,
+      "density": 9,
+      "rings": 3,
+      "streak": 0.6,
+      "dispersion": 0.06,
+      "speed": 0.5
+    }
+  },
+  "reededGlass": {
+    "_figmaNode": "49:191 (effect on the day picture)",
+    "ribWidth": 56,
+    "refraction": 1.0,
+    "dispersion": 0.5,
+    "softness": 0.75,
+    "sheen": 0.1
+  },
+  "glassLensHover": {
+    "_figmaNodes": "Timeline years 49:202, 49:208, 49:213, 49:218",
+    "radius": 58,
+    "magnify": 0.38,
+    "dispersion": 0.7,
+    "rim": 0.55
+  },
+  "meshGradient": {
+    "_figmaNodes": "Stereorama bands 68:139, 68:146, 68:195, 68:210, 68:226, 68:248",
+    "_shared": {
+      "speed": 0.15,
+      "grain": 0.035
+    },
+    "_edgeFade": "linear-gradient(to bottom, #020D10 0%, rgb(2 13 16 / 0) 16%, rgb(2 13 16 / 0) 84%, #020D10 100%) laid over the mesh on every band where edgeFade is true",
+    "wordmark": {
+      "base": "#020D10",
+      "baseWeight": 0.3,
+      "warp": 0.6,
+      "edgeFade": true,
+      "points": [
+        {
+          "at": [
+            2,
+            80
+          ],
+          "colour": "#3E7A4E",
+          "radius": 60
+        },
+        {
+          "at": [
+            86,
+            32
+          ],
+          "colour": "#4E8397",
+          "radius": 75
+        },
+        {
+          "at": [
+            52,
+            50
+          ],
+          "colour": "#173A45",
+          "radius": 90
+        },
+        {
+          "at": [
+            98,
+            78
+          ],
+          "colour": "#1F3E6B",
+          "radius": 65
+        },
+        {
+          "at": [
+            25,
+            25
+          ],
+          "colour": "#13242A",
+          "radius": 60
+        }
+      ]
+    },
+    "fieldOfView": {
+      "base": "#020D10",
+      "baseWeight": 0.35,
+      "warp": 0.6,
+      "edgeFade": true,
+      "points": [
+        {
+          "at": [
+            71,
+            44
+          ],
+          "colour": "#4E8397",
+          "radius": 45
+        },
+        {
+          "at": [
+            71,
+            62
+          ],
+          "colour": "#173A45",
+          "radius": 75
+        },
+        {
+          "at": [
+            0,
+            50
+          ],
+          "colour": "#3E7A4E",
+          "radius": 40
+        },
+        {
+          "at": [
+            98,
+            25
+          ],
+          "colour": "#1F3E6B",
+          "radius": 55
+        },
+        {
+          "at": [
+            35,
+            80
+          ],
+          "colour": "#0B1C1F",
+          "radius": 60
+        }
+      ]
+    },
+    "howItWorks": {
+      "base": "#13242A",
+      "baseWeight": 0.25,
+      "warp": 0.6,
+      "edgeFade": true,
+      "points": [
+        {
+          "at": [
+            10,
+            30
+          ],
+          "colour": "#4E8397",
+          "radius": 70
+        },
+        {
+          "at": [
+            90,
+            35
+          ],
+          "colour": "#5F9790",
+          "radius": 62
+        },
+        {
+          "at": [
+            55,
+            85
+          ],
+          "colour": "#1F3E6B",
+          "radius": 70
+        },
+        {
+          "at": [
+            0,
+            75
+          ],
+          "colour": "#3E7A4E",
+          "radius": 55
+        },
+        {
+          "at": [
+            62,
+            50
+          ],
+          "colour": "#173A45",
+          "radius": 80
+        }
+      ]
+    },
+    "specs": {
+      "base": "#A7C1C7",
+      "baseWeight": 0.3,
+      "warp": 0.5,
+      "edgeFade": false,
+      "points": [
+        {
+          "at": [
+            4,
+            50
+          ],
+          "colour": "#78A598",
+          "radius": 55
+        },
+        {
+          "at": [
+            35,
+            30
+          ],
+          "colour": "#C9DADC",
+          "radius": 55
+        },
+        {
+          "at": [
+            60,
+            70
+          ],
+          "colour": "#7FAAB6",
+          "radius": 55
+        },
+        {
+          "at": [
+            84,
+            40
+          ],
+          "colour": "#9CC4A0",
+          "radius": 50
+        },
+        {
+          "at": [
+            100,
+            80
+          ],
+          "colour": "#7E9CC0",
+          "radius": 50
+        }
+      ]
+    },
+    "thenAndNow": {
+      "base": "#020D10",
+      "baseWeight": 0.3,
+      "warp": 0.6,
+      "edgeFade": true,
+      "points": [
+        {
+          "at": [
+            96,
+            80
+          ],
+          "colour": "#1F3E6B",
+          "radius": 80
+        },
+        {
+          "at": [
+            70,
+            25
+          ],
+          "colour": "#173A45",
+          "radius": 65
+        },
+        {
+          "at": [
+            5,
+            15
+          ],
+          "colour": "#13242A",
+          "radius": 60
+        },
+        {
+          "at": [
+            28,
+            78
+          ],
+          "colour": "#173A2E",
+          "radius": 65
+        },
+        {
+          "at": [
+            86,
+            50
+          ],
+          "colour": "#2C5866",
+          "radius": 60
+        }
+      ]
+    },
+    "callToAction": {
+      "base": "#0B1C1F",
+      "baseWeight": 0.25,
+      "warp": 0.6,
+      "edgeFade": true,
+      "points": [
+        {
+          "at": [
+            2,
+            50
+          ],
+          "colour": "#3E7A4E",
+          "radius": 55
+        },
+        {
+          "at": [
+            35,
+            40
+          ],
+          "colour": "#4E8397",
+          "radius": 55
+        },
+        {
+          "at": [
+            78,
+            60
+          ],
+          "colour": "#78A598",
+          "radius": 45
+        },
+        {
+          "at": [
+            100,
+            30
+          ],
+          "colour": "#1F3E6B",
+          "radius": 55
+        },
+        {
+          "at": [
+            55,
+            55
+          ],
+          "colour": "#173A45",
+          "radius": 65
+        }
+      ]
+    }
+  }
+}
