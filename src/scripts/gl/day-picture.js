@@ -16,7 +16,6 @@ export function initDayPicture() {
   const data = JSON.parse(document.getElementById('day-data').textContent);
   const rows = [...document.querySelectorAll('.day__row')];
   const pics = [...picture.querySelectorAll('.day__pic')];
-  const caption = document.querySelector('[data-caption]');
   let active = 0;
   let renderer = null;
 
@@ -25,7 +24,6 @@ export function initDayPicture() {
     active = i;
     rows.forEach((r, j) => r.classList.toggle('is-on', j === i));
     pics.forEach((p, j) => p.classList.toggle('is-on', j === i));
-    if (caption) caption.textContent = data[i].caption;
     renderer?.to(i);
   };
 
@@ -49,7 +47,7 @@ function mountReeded(picture, data) {
   canvas.setAttribute('aria-hidden', 'true');
   picture.append(canvas);
   const c2d = canvas.getContext('2d');
-  const usesLens = data.some((d) => !d.src);
+  const usesLens = data.some((d) => !d.hasImage);
   const RES = usesLens ? 0.75 : 1;
 
   // Offscreen target the source is drawn into before the reeded pass.
@@ -77,7 +75,7 @@ function mountReeded(picture, data) {
   const images = data.map(() => ({ tex: null, img: null, w: 0, h: 0 }));
   const loadImage = (i) => {
     const d = data[i], slot = images[i];
-    if (!d.src || slot.img) return;
+    if (!d.hasImage || slot.img) return;
     slot.img = new Image();
     slot.img.decoding = 'async';
     slot.img.onload = () => item.invalidate();
@@ -103,7 +101,6 @@ function mountReeded(picture, data) {
 
   // Transition state
   let shown = 0, target = 0, start = -1;
-  loadImage(0);
 
   const item = register(picture, {
     fps: 30,                  // 30 at rest; 60 while the glass ramps
@@ -119,7 +116,7 @@ function mountReeded(picture, data) {
       }
       const [w, h] = fit(canvas, picture, RES);
       // 1. the source into the framebuffer
-      let src = data[shown].src ? imageTexture(shown, w, h) : null;
+      let src = data[shown].hasImage ? imageTexture(shown, w, h) : null;
       if (!src) {
         ensureFbo(w, h);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
@@ -145,6 +142,14 @@ function mountReeded(picture, data) {
       blit(c2d, w, h);
     },
   });
+
+  // Fetch the real pictures once the picture first comes into view (they're small).
+  const pre = new IntersectionObserver((e) => {
+    if (!e[0].isIntersecting) return;
+    pre.disconnect();
+    data.forEach((_, i) => loadImage(i));
+  }, { rootMargin: '600px' });
+  pre.observe(picture);
 
   return {
     to(i) {

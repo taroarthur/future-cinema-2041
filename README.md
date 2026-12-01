@@ -33,7 +33,7 @@ Every push to `main` redeploys.
 
 ## Images
 
-Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.webp` or `.avif` works. Until a file exists, its slot shows a labelled placeholder. Pictures are cropped to fit, so the ratios are the shape each image is shown at.
+Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.webp` or `.avif` works. Until a file exists, its slot shows a placeholder: labelled with the slot name and brief in `npm run dev`, and a plain frame with no notes on the live site. A post in the X thread whose picture is missing goes without it on the live site. Pictures are cropped to fit, so the ratios are the shape each image is shown at.
 
 | File name | Where it appears | Shown at | Prompt |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.
 | `mj-av2` | Dale Ostrowski avatar (blog) | 1:1 | MJ-AV2 |
 | `ditl-0730` | A day in 2041, 7:30am (mirror wall) | 4:5 | from your DITL draft |
 | `ditl-0815` | 8:15am (ticket gate) | 4:5 | from your DITL draft |
-| `ditl-0845` | 8:45am (tourists at the crossing) | 4:5 | from your DITL draft |
+| `ditl-0845` | 8:45am (Shibuya crossing, holograms) | 4:5 | MJ-01, re-cropped |
 | `ditl-0901` | 9:01am (VR workstation or splat review) | 4:5 | from your DITL draft |
 | `ditl-1200` | 12:00pm (robot konbini) | 4:5 | from your DITL draft |
 | `ditl-1300` | 1:00–7:00pm (agent fleet) | 4:5 | from your DITL draft |

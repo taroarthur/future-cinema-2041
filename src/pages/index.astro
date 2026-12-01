@@ -40,10 +40,11 @@ const day = [
   ['12:00pm', 'ditl-1200', 'Lunch, served by robots', 'The konbini downstairs is stocked and staffed by robots run by FamilyMart’s cloud agents.'],
   ['1:00–7:00pm', 'ditl-1300', 'Fifteen environments', 'With his fleet of AI agents. Artists in the 2020s, people say, managed one and a half shots a day.'],
 ];
-const dayLabel = (t, h) => `${t}: ${h}. Reuse the matching image from your Day-in-the-Life draft.`;
-const dayData = day.map(([t, img, h]) => {
+// Decided at build time: a row with a ditl-* file shows it; a row without one
+// shows the projector lens (dayPicture preset), never the placeholder box.
+const dayData = day.map(([, img]) => {
   const src = imageUrl(img);
-  return { src, caption: src ? `${t}: ${h}.` : `${img}. ${dayLabel(t, h)}` };
+  return { hasImage: Boolean(src), src };
 });
 
 const years = [
@@ -69,7 +70,6 @@ const nav = [['(01)', 'The world', '#world'], ['(02)', 'Artefacts', '#artefacts'
       <p>Tokyo<br />Los Angeles<br />London</p>
       <p>4–10 March 2041<br />Projected back from<br />fifteen years ahead</p>
     </div>
-    <p class="hero__tag" aria-hidden="true">(00) Lens</p>
     <h1 class="stair hero__h" aria-label="Future Cinema 2041">{['Future', 'Cinema', '2041'].map((l, i) => <span class="step" style={`--i:${i}`}>{l}</span>)}</h1>
     <div class="hero__stand">
       <p>Films are captured as volumes, shown without glasses on walls three times wider than they are tall, and bought on disc again. Here are five things brought back from that week.</p>
@@ -81,7 +81,7 @@ const nav = [['(01)', 'The world', '#world'], ['(02)', 'Artefacts', '#artefacts'
   <main>
     <!-- (01) Cinema is spatial: the cube -->
     <section id="world" class="sec sec--grad world cols-bg" aria-labelledby="world-h">
-      <div class="sec__labels"><p>(01) The world</p><p>Compiled from the brief and the five artefacts</p></div>
+      <div class="sec__labels"><p>(01) The world</p></div>
       <h2 id="world-h" class="world__h" aria-label="Cinema is spatial" data-reveal>
         <span class="world__l1">Cinema</span><span class="world__l2">is spatial</span>
       </h2>
@@ -163,13 +163,12 @@ const nav = [['(01)', 'The world', '#world'], ['(02)', 'Artefacts', '#artefacts'
         </ol>
         <figure class="day__figure" aria-hidden="true">
           <div class="day__picture" data-day-picture>
-            {day.map(([t, img, h], i) => (
+            {day.map(([, img], i) => (
               <div class={`day__pic${i === 0 ? ' is-on' : ''}`} data-pic={i}>
-                <ImageSlot name={img} ratio="4 / 5" alt="" label={dayLabel(t, h)} />
+                {dayData[i].hasImage ? <ImageSlot name={img} ratio="4 / 5" alt="" /> : <div class="day__lens" />}
               </div>
             ))}
           </div>
-          <figcaption class="day__caption" data-caption>{dayData[0].caption}</figcaption>
         </figure>
         <script type="application/json" id="day-data" set:html={JSON.stringify(dayData)} />
       </div>
@@ -243,7 +242,6 @@ const nav = [['(01)', 'The world', '#world'], ['(02)', 'Artefacts', '#artefacts'
     position: absolute; top: 104px; left: var(--m); width: calc(var(--col) * 2);
     display: grid; grid-template-columns: 1fr 1fr; font: 500 12px/1.4 var(--text); color: var(--ice);
   }
-  .hero__tag { position: absolute; left: calc(64% + 27px); top: calc(40% + 32px); font: 500 11px/1 var(--text); color: var(--ice); }
   .hero__h {
     position: absolute; left: var(--m); bottom: calc(56 * var(--u));
     font-size: calc(112 * var(--u)); line-height: calc(108 / 112); --step: var(--col);
@@ -332,10 +330,11 @@ const nav = [['(01)', 'The world', '#world'], ['(02)', 'Artefacts', '#artefacts'
   .day__figure { position: sticky; top: 40px; }
   .day__picture { position: relative; width: 560px; height: 700px; display: grid; overflow: hidden; background: var(--abyss); }
   .day__pic { grid-area: 1 / 1; opacity: 0; transition: opacity 700ms var(--ease); }
-  .day__pic :global(.slot-img), .day__pic :global(.slot-ph) { width: 560px; height: 700px; }
+  .day__pic :global(.slot-img), .day__pic .day__lens { width: 560px; height: 700px; }
+  /* without WebGL2 a lens row is the lens's static fallback */
+  .day__lens { background: radial-gradient(60% 50% at 30% 62%, #2a2f6e 0%, var(--abyss) 70%); }
   .day__pic.is-on { opacity: 1; }
   .day__picture :global(canvas.day__gl) { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-  .day__caption { font: 500 12px/1.4 var(--text); color: var(--ice); margin-top: 14px; max-width: 560px; }
 
   /* (04) Timeline --------------------------------------------------------- */
   .timeline__years {

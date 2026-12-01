@@ -1,6 +1,11 @@
 ---
 import Artefact from '../../layouts/Artefact.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
+import { imageUrl } from '../../lib/images.js';
+
+// On the live site a post whose picture hasn't arrived yet goes without it,
+// rather than showing an empty frame (dev still shows the labelled placeholder).
+const hasMedia = (m) => m && (import.meta.env.DEV || imageUrl(m.name));
 import { url } from '../../lib/site.js';
 
 // Posts as Rei wrote them. Media: an image slot, a link card, or nothing.
@@ -38,7 +43,7 @@ const icons = {
               <span class="handle">@reiframes · Mar 7</span>
             </p>
             <p class="text">{p.text}</p>
-            {p.media && (
+            {hasMedia(p.media) && (
               <div class="media">
                 <ImageSlot name={p.media.name} ratio="16 / 9" alt={p.media.alt} label={p.media.label} />
                 {p.spatial && <span class="spatial">Spatial</span>}
