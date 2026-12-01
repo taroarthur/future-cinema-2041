@@ -11,10 +11,7 @@ const RES = 0.75; // device pixels: the folds and rims are crisp
 
 function cssFallback(p) {
   const [x, y] = p.origin.map((v) => v * 100);
-  const light = p.lo > 0.3;
-  return light
-    ? `linear-gradient(100deg, #49A6F0, #9FD8C8 55%, #F4EAD2)`
-    : `radial-gradient(120% 140% at ${x}% ${y}%, #1560E0 0%, #0A1E6E 35%, #07040E 75%)`;
+  return `radial-gradient(120% 140% at ${x}% ${y}%, #0A1E6E 0%, #07040E 60%)`;
 }
 
 function init() {

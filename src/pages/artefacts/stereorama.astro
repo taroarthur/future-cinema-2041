@@ -89,19 +89,14 @@ const compare = [
 
 <style>
   /* Palette after the reference photographs: maroon-black creases, deep and
-     bright blue, mint and cream light. The accent is a warm apricot taken from
-     the fringe of the light arcs; it is the complement of the blue and clears
-     WCAG AA on the dark glass and on the crease black. */
+     bright blue, mint and cream light. The shader is kept deep and low so the
+     type leads; text sits straight on it, no boxes. The accent is a warm apricot
+     from the fringe of the light arcs, the complement of the blue. */
   .merlin {
     --abyss: #07040E; --deep: #0A1E6E; --blue: #1560E0; --sky: #49A6F0;
     --mint: #9FD8C8; --cream: #F4EAD2;
     --mist: #C3D2EA; --fog: #9AA6C2;
     --text: #EEF1F8; --accent: #F5B48A; --on-accent: #1E0E06;
-    /* frosted glass */
-    --glass-dark: rgb(10 9 28 / .84); --glass-dark-edge: rgb(255 255 255 / .1);
-    --glass-light: rgb(244 246 252 / .82); --glass-light-edge: rgb(255 255 255 / .9);
-    --glass-blur: blur(22px) saturate(150%);
-    --r: 10px;
     background: var(--abyss); color: var(--text);
     font-family: 'Archivo Variable', system-ui, sans-serif;
   }
@@ -113,14 +108,6 @@ const compare = [
     content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background: linear-gradient(to bottom, var(--abyss) 0%, rgb(7 4 14 / 0) 16%, rgb(7 4 14 / 0) 84%, var(--abyss) 100%);
   }
-
-  /* Frosted glass for text and buttons */
-  .word__tag, .copy, .fov__text, .flow li:not(.arrow), .compare, .band--cta p {
-    background: var(--glass-dark); border: 1px solid var(--glass-dark-edge); border-radius: var(--r);
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
-  }
-  .word__tag, .copy, .fov__text, .band--cta p { padding: 22px 26px; }
 
   .band { padding: 72px var(--m); }
   .word {
@@ -148,23 +135,19 @@ const compare = [
 
   .title { font: 700 40px/1.1 'Unbounded Variable', sans-serif; margin-bottom: 40px; }
   .flow { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
-  .flow li:not(.arrow) { flex: 1; padding: 24px; display: grid; gap: 6px; }
+  .flow li:not(.arrow) { flex: 1; display: grid; gap: 6px; }
   .flow strong { font: 700 20px/1.2 'Unbounded Variable', sans-serif; }
   .flow span { font-size: 15px; line-height: 1.4; color: var(--mist); }
   .arrow { font: 700 40px/1 'Unbounded Variable', sans-serif; color: var(--accent); }
 
-  .band--specs { color: var(--abyss); padding-block: 56px; }
+  .band--specs { color: var(--text); padding-block: 56px; }
   .specs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; }
-  .specs div {
-    display: flex; flex-direction: column-reverse; gap: 8px; padding: 18px 20px;
-    background: var(--glass-light); border: 1px solid var(--glass-light-edge); border-radius: var(--r);
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  }
+  .specs div { display: flex; flex-direction: column-reverse; gap: 8px; }
   .specs dd { margin: 0; font: 900 64px/0.95 'Unbounded Variable', sans-serif; letter-spacing: -0.03em; }
-  .specs dt { font: 500 16px/1.3 'Unbounded Variable', sans-serif; }
+  .specs dt { font: 500 16px/1.3 'Unbounded Variable', sans-serif; color: var(--mist); }
 
   .band--then { color: var(--text); }
-  .compare { width: 100%; border-collapse: separate; border-spacing: 0 6px; padding: 6px 10px; }
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
   .compare th, .compare td { text-align: left; padding: 16px 20px; font-size: 20px; }
   .compare thead th { font: 700 22px/1.2 'Unbounded Variable', sans-serif; }
   .compare tbody tr:nth-child(odd) { background: rgb(255 255 255 / .06); }
@@ -179,10 +162,8 @@ const compare = [
   .band--cta { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 56px; }
   .band--cta p { font: 700 24px/1.2 'Unbounded Variable', sans-serif; max-width: 760px; }
   .cta {
-    background: rgb(245 180 138 / .88); color: var(--on-accent); padding: 18px 28px;
-    border: 1px solid rgb(255 236 222 / .75); border-radius: 6px;
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    background: var(--accent); color: var(--on-accent); padding: 18px 28px; border-radius: 6px;
     font: 700 16px/1 'Unbounded Variable', sans-serif; text-decoration: none; transition: background-color 160ms;
   }
-  .cta:hover { background: rgb(248 200 168 / .95); color: var(--on-accent); }
+  .cta:hover { background: #F8C8A8; color: var(--on-accent); }
 </style>
