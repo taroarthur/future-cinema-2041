@@ -43,8 +43,8 @@ const compare = [
       <svg class="fov__svg" viewBox="0 0 600 400" role="img" aria-label="Plan view of a Stereorama auditorium: a 150-degree curved screen in front of the seats">
         <defs>
           <linearGradient id="fovArc" gradientUnits="userSpaceOnUse" x1="29.5" y1="0" x2="570.5" y2="0">
-            <stop offset="0" stop-color="#67996D" /><stop offset=".35" stop-color="#78A598" />
-            <stop offset=".6" stop-color="#A7C1C7" /><stop offset="1" stop-color="#456995" />
+            <stop offset="0" stop-color="#1560E0" /><stop offset=".35" stop-color="#49A6F0" />
+            <stop offset=".7" stop-color="#9FD8C8" /><stop offset="1" stop-color="#F4EAD2" />
           </linearGradient>
         </defs>
         <path class="fov__arc" d="M29.5 257.5 A280 280 0 0 1 570.5 257.5" />
@@ -85,14 +85,23 @@ const compare = [
   </div>
 </Artefact>
 
-<script>import '../../scripts/mesh-gradient.js';</script>
+<script>import '../../scripts/light-pleats.js';</script>
 
 <style>
+  /* Palette after the reference photographs: maroon-black creases, deep and
+     bright blue, mint and cream light. The accent is a warm apricot taken from
+     the fringe of the light arcs; it is the complement of the blue and clears
+     WCAG AA on the dark glass and on the crease black. */
   .merlin {
-    --abyss: #020D10; --deep: #0B1C1F; --ink2: #13242A; --petrol: #173A45;
-    --teal: #4E8397; --sea: #78A598; --green: #67996D; --led: #3E7A4E;
-    --blue: #1F3E6B; --blue2: #456995; --mist: #A7C1C7; --fog: #829598;
-    --text: #E6EEEF; --orange: #D9482B; --on-orange: #F4F6F6;
+    --abyss: #07040E; --deep: #0A1E6E; --blue: #1560E0; --sky: #49A6F0;
+    --mint: #9FD8C8; --cream: #F4EAD2;
+    --mist: #C3D2EA; --fog: #9AA6C2;
+    --text: #EEF1F8; --accent: #F5B48A; --on-accent: #1E0E06;
+    /* frosted glass */
+    --glass-dark: rgb(9 8 26 / .58); --glass-dark-edge: rgb(255 255 255 / .16);
+    --glass-light: rgb(255 255 255 / .55); --glass-light-edge: rgb(255 255 255 / .7);
+    --glass-blur: blur(22px) saturate(150%);
+    --r: 10px;
     background: var(--abyss); color: var(--text);
     font-family: 'Archivo Variable', system-ui, sans-serif;
   }
@@ -102,18 +111,26 @@ const compare = [
   /* edge fade so the dark bands melt into one another; not on the bright specs band */
   .band[data-mesh]:not([data-mesh="specs"])::after {
     content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: linear-gradient(to bottom, var(--abyss) 0%, rgb(2 13 16 / 0) 16%, rgb(2 13 16 / 0) 84%, var(--abyss) 100%);
+    background: linear-gradient(to bottom, var(--abyss) 0%, rgb(7 4 14 / 0) 16%, rgb(7 4 14 / 0) 84%, var(--abyss) 100%);
   }
+
+  /* Frosted glass for text and buttons */
+  .word__tag, .copy, .fov__text, .flow li:not(.arrow), .compare, .band--cta p {
+    background: var(--glass-dark); border: 1px solid var(--glass-dark-edge); border-radius: var(--r);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .1);
+  }
+  .word__tag, .copy, .fov__text, .band--cta p { padding: 22px 26px; }
+
   .band { padding: 72px var(--m); }
   .word {
     font: 900 calc((100vw - 2 * var(--m)) * 0.1065)/0.9 'Unbounded Variable', sans-serif;
     letter-spacing: -0.02em; white-space: nowrap;
   }
-  .word__row { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+  .word__row { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; margin-top: 32px; align-items: start; }
   .by { font: 500 18px/1.3 'Unbounded Variable', sans-serif; color: var(--mist); }
-  .enter { font: 700 28px/1.15 'Unbounded Variable', sans-serif; color: var(--orange); margin-top: 8px; }
-  .copy { font-size: 20px; line-height: 1.5; max-width: 66ch; color: rgb(230 238 239 / .88); }
-  .band--how .copy { color: rgb(230 238 239 / .9); }
+  .enter { font: 700 28px/1.15 'Unbounded Variable', sans-serif; color: var(--accent); margin-top: 8px; }
+  .copy { font-size: 20px; line-height: 1.5; max-width: 66ch; color: var(--text); }
 
   .band--fov {
     display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 56px; align-items: center;
@@ -123,38 +140,50 @@ const compare = [
   .fov__label { font: 700 28px/1.2 'Unbounded Variable', sans-serif; margin-top: 12px; }
   .fov__copy { font-size: 18px; line-height: 1.5; color: var(--mist); margin-top: 12px; max-width: 40ch; }
   .fov__svg { width: 100%; max-width: 720px; justify-self: end; }
-  .fov__arc { fill: none; stroke: url(#fovArc); filter: drop-shadow(0 0 9px rgb(120 165 152 / .55)); stroke-width: 10; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2.4s var(--ease) 0.3s forwards; }
-  .fov__rays { fill: none; stroke: var(--mist); stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 6 6; }
-  .fov__seat { fill: var(--fog); fill-opacity: .7; }
-  .fov__eye { fill: var(--orange); }
+  .fov__arc { fill: none; stroke: url(#fovArc); filter: drop-shadow(0 0 9px rgb(73 166 240 / .6)); stroke-width: 10; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2.4s var(--ease) 0.3s forwards; }
+  .fov__rays { fill: none; stroke: var(--mist); stroke-opacity: .7; stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .fov__seat { fill: var(--mist); fill-opacity: .55; }
+  .fov__eye { fill: var(--accent); }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
   .title { font: 700 40px/1.1 'Unbounded Variable', sans-serif; margin-bottom: 40px; }
   .flow { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
-  .flow li:not(.arrow) { flex: 1; background: rgb(2 13 16 / .45); border: 1px solid rgb(167 193 199 / .22); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: 24px; display: grid; gap: 6px; }
+  .flow li:not(.arrow) { flex: 1; padding: 24px; display: grid; gap: 6px; }
   .flow strong { font: 700 20px/1.2 'Unbounded Variable', sans-serif; }
   .flow span { font-size: 15px; line-height: 1.4; color: var(--mist); }
-  .arrow { font: 700 40px/1 'Unbounded Variable', sans-serif; color: var(--orange); }
+  .arrow { font: 700 40px/1 'Unbounded Variable', sans-serif; color: var(--accent); }
 
   .band--specs { color: var(--abyss); padding-block: 56px; }
   .specs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; }
-  .specs div { display: flex; flex-direction: column-reverse; gap: 8px; }
+  .specs div {
+    display: flex; flex-direction: column-reverse; gap: 8px; padding: 18px 20px;
+    background: var(--glass-light); border: 1px solid var(--glass-light-edge); border-radius: var(--r);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  }
   .specs dd { margin: 0; font: 900 64px/0.95 'Unbounded Variable', sans-serif; letter-spacing: -0.03em; }
   .specs dt { font: 500 16px/1.3 'Unbounded Variable', sans-serif; }
 
   .band--then { color: var(--text); }
-  .compare { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0 6px; padding: 6px 10px; }
   .compare th, .compare td { text-align: left; padding: 16px 20px; font-size: 20px; }
   .compare thead th { font: 700 22px/1.2 'Unbounded Variable', sans-serif; }
-  .compare tbody tr:nth-child(odd) { background: rgb(255 255 255 / .05); }
+  .compare tbody tr:nth-child(odd) { background: rgb(255 255 255 / .06); }
   .compare tbody tr:nth-child(even) { background: transparent; }
+  .compare tbody tr > :first-child { border-radius: 6px 0 0 6px; }
+  .compare tbody tr > :last-child { border-radius: 0 6px 6px 0; }
   .compare tbody th { font-size: 16px; font-weight: 500; color: var(--fog); width: 240px; }
   .compare .old { color: var(--fog); width: 440px; }
-  .compare thead .new { color: var(--orange); }
+  .compare thead .new { color: var(--accent); }
   .compare tbody .new { font-weight: 600; }
 
   .band--cta { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 56px; }
   .band--cta p { font: 700 24px/1.2 'Unbounded Variable', sans-serif; max-width: 760px; }
-  .cta { background: var(--orange); color: var(--on-orange); padding: 18px 28px; font: 700 16px/1 'Unbounded Variable', sans-serif; text-decoration: none; transition: background-color 160ms; }
-  .cta:hover { background: #E8603F; color: var(--on-orange); }
+  .cta {
+    background: rgb(245 180 138 / .88); color: var(--on-accent); padding: 18px 28px;
+    border: 1px solid rgb(255 236 222 / .75); border-radius: 6px;
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45);
+    font: 700 16px/1 'Unbounded Variable', sans-serif; text-decoration: none; transition: background-color 160ms;
+  }
+  .cta:hover { background: rgb(248 200 168 / .95); color: var(--on-accent); }
 </style>

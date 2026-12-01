@@ -69,7 +69,7 @@ src/
   scripts/gl/              shared WebGL2 engine, the four shaders and their presets
   scripts/landing.js       reel, cube panel, day picture, timeline lens
   scripts/cube.js          the glass cube (three.js), loaded when it nears the screen
-  scripts/mesh-gradient.js Stereorama mesh bands
+  scripts/light-pleats.js  Stereorama band shaders (pleated rays and light arcs)
   scripts/ultraray-models.js   three.js line models for the Ultraray guide
   pages/index.astro        landing
   pages/artefacts/*.astro  the five artefacts, each with its own scoped styles
