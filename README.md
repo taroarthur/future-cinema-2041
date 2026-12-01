@@ -46,12 +46,12 @@ Drop files into `public/images/` with the names below. Any of `.jpg`, `.png`, `.
 | `mj-09` | Review, "More reviews": Genflix | 16:9 | MJ-09 |
 | `mj-av` | Rei Castellanos avatar (X) | 1:1 | MJ-AV |
 | `mj-av2` | Dale Ostrowski avatar (blog) | 1:1 | MJ-AV2 |
-| `ditl-0730` | A day in 2041, 7:30am (mirror wall) | 4:5 | from your DITL draft |
-| `ditl-0815` | 8:15am (ticket gate) | 4:5 | from your DITL draft |
+| `ditl-0730` | 7:30am (mirror wall) | 4:5 | DITL draft |
+| `ditl-0815` | 8:15am (ticket gate) | 4:5 | DITL draft |
 | `ditl-0845` | 8:45am (Shibuya crossing, holograms) | 4:5 | MJ-01, re-cropped |
-| `ditl-0901` | 9:01am (VR workstation or splat review) | 4:5 | from your DITL draft |
-| `ditl-1200` | 12:00pm (robot konbini) | 4:5 | from your DITL draft |
-| `ditl-1300` | 1:00–7:00pm (agent fleet) | 4:5 | from your DITL draft |
+| `ditl-0901` | 9:01am (splat density check) | 4:5 | DITL draft |
+| `ditl-1200` | 12:00pm (robot konbini) | 4:5 | DITL draft |
+| `ditl-1300` | 1:00–7:00pm (agent fleet) | 4:5 | DITL draft |
 | `thumb-x-thread`, `thumb-ultraray`, `thumb-stereorama`, `thumb-imax-blog`, `thumb-sight-and-sound` | Landing reel | each artefact's own ratio | screenshots of the finished pages |
 
 Export at roughly 2× the shown size (the 3:1 Stereorama band at 2880 × 960, for example) and compress to WebP or a quality-80 JPEG.
