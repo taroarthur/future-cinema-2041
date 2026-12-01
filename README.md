@@ -1,6 +1,6 @@
 # Future Cinema 2041
 
-A design fiction for IML 455 (USC School of Cinematic Arts, Fall 2026): cinema in 2041, shown through five artefacts brought back from one week in March.
+A design fiction for IML455: Future Cinema (USC School of Cinematic Arts, Fall 2026): cinema in 2041, shown through five artefacts brought back from one week in March.
 
 Built with [Astro](https://astro.build). It's a static site, deployed to GitHub Pages by the included workflow.
 
