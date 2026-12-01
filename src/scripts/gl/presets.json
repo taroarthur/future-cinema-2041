@@ -95,24 +95,6 @@
       "floor": 0.1
     },
     "fieldOfView": {
-      "mode": "arcs",
-      "origin": [
-        0.72,
-        0.8
-      ],
-      "count": 5.5,
-      "exposure": 1.0,
-      "falloff": 1.4,
-      "lo": 0.0,
-      "hi": 0.34,
-      "pool": [
-        0.72,
-        0.8,
-        0.95
-      ],
-      "floor": 0.06
-    },
-    "howItWorks": {
       "mode": "rays",
       "origin": [
         -0.06,
@@ -129,6 +111,24 @@
         0.7
       ],
       "floor": 0.08
+    },
+    "howItWorks": {
+      "mode": "arcs",
+      "origin": [
+        0.72,
+        0.8
+      ],
+      "count": 5.5,
+      "exposure": 1.0,
+      "falloff": 1.4,
+      "lo": 0.0,
+      "hi": 0.34,
+      "pool": [
+        0.72,
+        0.8,
+        0.95
+      ],
+      "floor": 0.06
     },
     "specs": {
       "mode": "rays",
